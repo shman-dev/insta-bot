@@ -1,0 +1,31 @@
+import instabot
+from instabot import Bot
+
+
+
+bot_list = {
+    "user1": "password1",
+    "user2": "password2"
+}
+
+class MyBot:
+    def __init__(self, username, password):
+        self.username = username
+        self.password = password
+        self.bot = Bot()
+
+    def login(self):
+        try:
+            if bot_list.get(self.username) == self.password:
+                self.bot.login(username=self.username, password=self.password)
+                print(f"{self.username} ile giriş başarılı.")
+                return True
+            else:
+                print("Kullanıcı adı veya şifre hatalı.")
+                return False
+        except Exception as e:
+            print(f"Hata oluştu: {e}")
+            return False
+
+my_bot = MyBot("user1", "password1")
+my_bot.login()
